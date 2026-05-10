@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Insights & Blogs</title>
+
+  <!-- Remix Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    /* =========================
+       RESET
+    ========================== */
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter', sans-serif;
+      background:#000;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    img{
+      width:100%;
+      display:block;
+      object-fit:cover;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    button{
+      font-family:inherit;
+      border:none;
+      cursor:pointer;
+    }
+
+    /* =========================
+       GLOBAL
+    ========================== */
+
+    .container{
+      width:min(1320px, 92%);
+      margin:auto;
+    }
+
+    .visually-hidden{
+      position:absolute;
+      width:1px;
+      height:1px;
+      overflow:hidden;
+      clip:rect(0 0 0 0);
+    }
+
+    /* =========================
+       HEADER
+    ========================== */
+
+    .header{
+      padding:1.5rem 0;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:2rem;
+      flex-wrap:wrap;
+    }
+
+    /* Logo */
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:.7rem;
+      font-size:2rem;
+      font-weight:700;
+    }
+
+    .logo i{
+      font-size:2.3rem;
+    }
+
+    /* Nav Menu */
+
+    .nav-menu{
+      display:flex;
+      align-items:center;
+      gap:3rem;
+      list-style:none;
+      flex-wrap:wrap;
+    }
+
+    .nav-menu a{
+      font-size:1.2rem;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    .nav-menu a:hover{
+      color:#ff6418;
+    }
+
+    /* Button */
+
+    .btn{
+      padding:1rem 2rem;
+      background:#121212;
+      color:#fff;
+      border-radius:18px;
+      font-size:1.1rem;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .btn:hover{
+      background:#ff6418;
+    }
+
+    /* Focus */
+
+    a:focus-visible,
+    button:focus-visible{
+      outline:3px solid #ff6418;
+      outline-offset:4px;
+      border-radius:10px;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero{
+      padding:3rem 0 5rem;
+      position:relative;
+    }
+
+    .hero-title{
+      text-align:center;
+      font-size:clamp(4rem, 11vw, 10rem);
+      line-height:.9;
+      font-weight:800;
+      letter-spacing:-5px;
+      margin-bottom:3rem;
+    }
+
+    /* Filter Buttons */
+
+    .filters{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:1rem;
+      margin-bottom:4rem;
+    }
+
+    .filter-btn{
+      padding:1rem 2rem;
+      border-radius:999px;
+      background:#151515;
+      color:#fff;
+      font-size:1.1rem;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover{
+      background:#ff6418;
+    }
+
+    /* =========================
+       BLOG CARDS
+    ========================== */
+
+    .blog-grid{
+      display:flex;
+      gap:2rem;
+      flex-wrap:wrap;
+    }
+
+    .blog-card{
+      flex:1 1 350px;
+      background:#0a0a0a;
+      border-radius:28px;
+      overflow:hidden;
+      position:relative;
+      transition:.3s;
+    }
+
+    .blog-card:hover{
+      transform:translateY(-6px);
+    }
+
+    /* Image Wrapper */
+
+    .card-image{
+      position:relative;
+      overflow:hidden;
+      height:320px;
+    }
+
+    .card-image img{
+      height:100%;
+      transition:.4s;
+    }
+
+    .blog-card:hover img{
+      transform:scale(1.05);
+    }
+
+    /* Card Content */
+
+    .card-content{
+      padding:1.8rem;
+      display:flex;
+      flex-direction:column;
+      gap:1.2rem;
+    }
+
+    .tag{
+      align-self:flex-start;
+      background:#3d1d10;
+      color:#ff9b62;
+      padding:.7rem 1.2rem;
+      border-radius:999px;
+      font-size:1rem;
+      font-weight:600;
+    }
+
+    .card-title{
+      font-size:2rem;
+      line-height:1.15;
+      font-weight:600;
+    }
+
+    .date{
+      font-size:1.1rem;
+      color:#8d8d8d;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media(max-width:992px){
+
+      .navbar{
+        justify-content:center;
+      }
+
+      .nav-menu{
+        justify-content:center;
+        gap:2rem;
+      }
+
+      .hero-title{
+        letter-spacing:-3px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      .header{
+        padding-top:2rem;
+      }
+
+      .navbar{
+        flex-direction:column;
+      }
+
+      .nav-menu{
+        gap:1.5rem;
+      }
+
+      .hero{
+        padding-top:2rem;
+      }
+
+      .hero-title{
+        font-size:4rem;
+      }
+
+      .card-image{
+        height:260px;
+      }
+
+      .card-title{
+        font-size:1.8rem;
+      }
+    }
+
+    @media(max-width:540px){
+
+      .container{
+        width:94%;
+      }
+
+      .hero-title{
+        font-size:3rem;
+        line-height:1;
+      }
+
+      .nav-menu{
+        flex-direction:column;
+      }
+
+      .filters{
+        gap:.8rem;
+      }
+
+      .filter-btn{
+        width:100%;
+      }
+
+      .card-title{
+        font-size:1.5rem;
+      }
+
+      .date{
+        font-size:1rem;
+      }
+    }
+
+
+    .super-nav{
+    color: black;
+    background: #fff;
+    text-align: center;
+    padding: 1rem;
+}
+.super-nav a:hover,
+.super-nav a:focus{
+  font-weight: bold;
+  text-decoration: underline;
+}
+  </style>
+</head>
+
+<body>
+
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+   <div class="super-nav">
+    <a href="index.html">Visit First Layout Design</a>
+  </div>
+
+  <header class="header">
+
+    <div class="container">
+
+      <nav
+        class="navbar"
+        aria-label="Main Navigation"
+      >
+
+        <!-- Logo -->
+
+        <a
+          href="#"
+          class="logo"
+          aria-label="ScaleX Home"
+        >
+          <i class="ri-shapes-fill"></i>
+          <span>ScaleX</span>
+        </a>
+
+        <!-- Navigation -->
+
+        <ul class="nav-menu">
+
+          <li>
+            <a href="#">Home</a>
+          </li>
+
+          <li>
+            <a href="#">About Us</a>
+          </li>
+
+          <li>
+            <a href="#">Blogs</a>
+          </li>
+
+          <li>
+            <a href="#">Contact Us</a>
+          </li>
+
+        </ul>
+
+        <!-- CTA -->
+
+        <button class="btn">
+          Get Started
+        </button>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- =========================
+       MAIN
+  ========================== -->
+
+  <main>
+
+    <!-- HERO -->
+
+    <section
+      class="hero"
+      aria-labelledby="blog-heading"
+    >
+
+      <div class="container">
+
+        <!-- Title -->
+
+        <h1
+          id="blog-heading"
+          class="hero-title"
+        >
+          Insights & Blogs
+        </h1>
+
+        <!-- Filters -->
+
+        <div
+          class="filters"
+          role="group"
+          aria-label="Blog Categories"
+        >
+
+          <button
+            class="filter-btn active"
+            aria-pressed="true"
+          >
+            All
+          </button>
+
+          <button
+            class="filter-btn"
+            aria-pressed="false"
+          >
+            Tech
+          </button>
+
+          <button
+            class="filter-btn"
+            aria-pressed="false"
+          >
+            SaaS
+          </button>
+
+          <button
+            class="filter-btn"
+            aria-pressed="false"
+          >
+            Marketing
+          </button>
+
+        </div>
+
+        <!-- Blog Cards -->
+
+        <section
+          class="blog-grid"
+          aria-label="Latest Blog Posts"
+        >
+
+          <!-- Card 1 -->
+
+          <article class="blog-card">
+
+            <div class="card-image">
+
+              <img
+                src="images/blog_image_1.png"
+                alt="Cocktail glass on red background"
+              >
+
+            </div>
+
+            <div class="card-content">
+
+              <span class="tag">
+                Tech
+              </span>
+
+              <h2 class="card-title">
+                The Ultimate Guide To SaaS Marketing
+              </h2>
+
+              <p class="date">
+                May 23, 2025
+              </p>
+
+            </div>
+
+          </article>
+
+          <!-- Card 2 -->
+
+          <article class="blog-card">
+
+            <div class="card-image">
+
+              <img
+                src="images/blog_image_2.png"
+                alt="Modern chair with orange background"
+              >
+
+            </div>
+
+            <div class="card-content">
+
+              <span class="tag">
+                SaaS
+              </span>
+
+              <h2 class="card-title">
+                5 Key Trends In SaaS Growth For 2025
+              </h2>
+
+              <p class="date">
+                May 23, 2025
+              </p>
+
+            </div>
+
+          </article>
+
+          <!-- Card 3 -->
+
+          <article class="blog-card">
+
+            <div class="card-image">
+
+              <img
+                src="images/blog_image_3.png"
+                alt="Orange cat portrait"
+              >
+
+            </div>
+
+            <div class="card-content">
+
+              <span class="tag">
+                Marketing
+              </span>
+
+              <h2 class="card-title">
+                How Data-Driven Strategies Are Important
+              </h2>
+
+              <p class="date">
+                May 23, 2025
+              </p>
+
+            </div>
+
+          </article>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
